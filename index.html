@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEAL: Dense Multi-Modal Alignment of Frozen Unimodal Encoders</title>
+  <meta name="description" content="DEAL aligns the tokens of frozen image, text and 3D encoders. It decides whether a query is present before it localizes it, and returns an empty map when the query is absent.">
+  <meta property="og:title" content="DEAL: Dense Multi-Modal Alignment of Frozen Unimodal Encoders">
+  <meta property="og:description" content="Dense alignment of frozen encoders across images, text and 3D scenes.">
+  <meta property="og:image" content="static/img/teaser_fig.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+<!-- EDIT HERE: links. An empty value greys the button out. -->
+<script>
+  window.LINKS = {
+    paper: "",   // arXiv page
+    code:  "",   // GitHub repository
+    talk:  "https://ipsitmantri.github.io/deal-talk/simple.html",
+    slides: "https://ipsitmantri.github.io/deal-talk/"
+  };
+</script>
+
+<!-- ============================== TITLE ============================== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+
+      <div class="tokenstrip" aria-hidden="true">
+        <span class="ts a"></span><span class="ts a"></span><span class="ts a"></span><span class="ts a"></span><span class="ts a"></span>
+        <span class="ts-plus">+</span>
+        <span class="ts b"></span><span class="ts b"></span><span class="ts b"></span>
+        <span class="ts-plus">→</span>
+        <span class="ts d"></span><span class="ts d"></span><span class="ts d"></span><span class="ts d"></span><span class="ts d"></span><span class="ts d"></span><span class="ts d"></span><span class="ts d"></span>
+      </div>
+
+      <h1 class="title is-1 publication-title">
+        <span class="deal">DEAL</span>
+        <span class="publication-subtitle"><u>De</u>nse Multi-Modal <u>Al</u>ignment of Frozen Unimodal Encoders</span>
+      </h1>
+
+      <div class="authors">
+        <figure class="author"><a href="https://ipsitmantri.github.io/" target="_blank" rel="noopener"><img src="static/img/people/ipsit.jpg" alt=""><figcaption>Ipsit Mantri<sup>1,2</sup></figcaption></a></figure>
+        <figure class="author"><a href="https://vothuckhanhhuyen.github.io/" target="_blank" rel="noopener"><img src="static/img/people/huyen.jpg" alt=""><figcaption>Huyen Vo<sup>3,4</sup></figcaption></a></figure>
+        <figure class="author"><a href="https://machinelearning.uni-saarland.de/isabel-valera/" target="_blank" rel="noopener"><img src="static/img/people/isabel.jpg" alt=""><figcaption>Isabel Valera<sup>3,4</sup></figcaption></a></figure>
+        <figure class="author"><a href="https://geometryinml.cs.uni-bonn.de/team/" target="_blank" rel="noopener"><img src="static/img/people/zorah.jpg" alt=""><figcaption>Zorah Lähner<sup>1,2</sup></figcaption></a></figure>
+      </div>
+
+      <div class="affiliations">
+        <span><sup>1</sup>University of Bonn</span>
+        <span><sup>2</sup>Lamarr Institute for Machine Learning and Artificial Intelligence</span>
+        <span><sup>3</sup>Saarland University</span>
+        <span><sup>4</sup>Max Planck Institute for Software Systems</span>
+      </div>
+
+      <div class="logos">
+        <img src="static/img/logos/unibonn.svg" alt="University of Bonn">
+        <img src="static/img/logos/lamarr.svg" alt="Lamarr Institute" class="tall">
+        <img src="static/img/logos/giml.svg" alt="Geometry in Machine Learning">
+        <img src="static/img/logos/saarland.svg" alt="Saarland University">
+        <img src="static/img/logos/mpisws.svg" alt="Max Planck Institute for Software Systems">
+        <img src="static/img/logos/erc.png" alt="European Research Council" class="tall">
+      </div>
+
+      <div class="publication-links">
+        <a class="button is-rounded is-dark" data-link="paper">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5M9 13h6v1.5H9zm0 3.5h6V18H9z"/></svg></span><span>Paper</span></a>
+        <a class="button is-rounded is-dark" data-link="code">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span><span>Code</span></a>
+        <a class="button is-rounded is-dark" data-link="talk">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zm8 13h2v2h3v1.5H8V19h3zM10 7v6l5-3z"/></svg></span><span>Talk</span></a>
+        <a class="button is-rounded is-dark" href="#BibTeX">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M7 7h4v4H8.5c0 1.6.9 2.6 2.5 3v2c-2.8-.4-4-2.3-4-5zm7 0h4v4h-2.5c0 1.6.9 2.6 2.5 3v2c-2.8-.4-4-2.3-4-5z"/></svg></span><span>BibTeX</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ASK A PICTURE ============================== -->
+<section class="section pt-2" id="ask">
+  <div class="container is-max-desktop">
+    <div class="explorer" id="ex2d">
+      <div class="ex-stage"><img class="ex-img" alt=""><img class="ex-img" alt=""><div class="ex-badge" hidden></div></div>
+      <div class="ex-side">
+        <h2 class="title is-4">Ask a picture</h2>
+        <p class="ex-lead">DEAL takes a frozen image encoder and a frozen text encoder and marks what a query describes. Pick a query.</p>
+        <div class="ex-chips" role="group" aria-label="Queries"></div>
+        <p class="ex-note" aria-live="polite"></p>
+      </div>
+      <div class="ex-thumbs" role="group" aria-label="Images"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABSTRACT ============================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Self-supervised learning on spatial modalities, such as images and 3D point clouds, produces token features that capture rich spatial structure. However, existing cross-modal alignment methods typically operate on whole inputs, discarding fine-grained spatial information. We propose <span class="deal">DEAL</span>, a framework for dense cross-modal alignment that preserves spatial structure while keeping pretrained encoders frozen. <span class="deal">DEAL</span> maps tokens from both encoders into a shared space and models their interactions with a transformer, explicitly accounting for the absence of semantic overlap. Trained with dense soft-segmentation supervision, it predicts the degree of overlap between each spatial token and the content described by the other modality. We evaluate <span class="deal">DEAL</span> across image, text, and 3D encoders on segmentation, 3D localization, and dense feature quality. Across eight benchmarks, <span class="deal">DEAL</span> improves average mIoU from 49.5 to 54.6 over the strongest prior method, while retaining DINOv3's neighborhood purity. Thus, <span class="deal">DEAL</span> allows for dense cross-modal alignment and improves localization while preserving spatial structure.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TOKENS ============================== -->
+<section class="section tint" id="tokens">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Tokens already know what is where</h2>
+    <p class="section-lead">An encoder cuts the image into patches and returns one feature vector per patch, a token. We color each token by its first three principal components. Hover over a token to see which other tokens resemble it.</p>
+
+    <div class="tok">
+      <div class="tok-panel">
+        <canvas id="tokPhoto" width="640" height="640" aria-label="Input image"></canvas>
+        <p class="tok-cap">Image</p>
+      </div>
+      <div class="tok-panel">
+        <canvas id="tokGrid" width="640" height="640" aria-label="Token features as colors"></canvas>
+        <p class="tok-cap" id="tokCap">DINOv3</p>
+      </div>
+    </div>
+
+    <div class="seg" id="tokModes" role="group" aria-label="Encoder">
+      <button data-m="dinov3" class="on">DINOv3</button>
+      <button data-m="clip">CLIP</button>
+      <button data-m="siglip2">SigLIP 2</button>
+      <button data-m="shared"><span class="deal">DEAL</span> shared space</button>
+      <button data-m="steered"><span class="deal">DEAL</span> steered</button>
+    </div>
+    <p class="tok-query" id="tokQuery"><span class="chip is-static">“white frisbee in girl hand and man without shirt”</span></p>
+    <p class="tok-note" id="tokNote"></p>
+  </div>
+</section>
+
+<!-- ============================== METHOD ============================== -->
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Two questions per query</h2>
+    <p class="section-lead">Tokens of a self-supervised encoder carry no language. <span class="deal">DEAL</span> leaves both encoders frozen and trains a small model between them that answers two questions for every query.</p>
+
+    <div class="questions">
+      <div class="q"><span class="q-n">1</span><h3>Is it there?</h3><p>The presence head returns one number per query. If the query is absent, the map stays empty.</p></div>
+      <div class="q"><span class="q-n">2</span><h3>How much, per token?</h3><p>The overlap head returns one number per token, the share of the token that the query covers.</p></div>
+    </div>
+
+    <figure class="paperfig">
+      <img src="static/img/overview.png" alt="Architecture of DEAL" loading="lazy">
+      <figcaption>Two linear layers project the tokens of the frozen encoders Φ<sub>A</sub> and Φ<sub>B</sub> into a shared space. The steering transformer <i>F</i> reads both token sets together. The heads h<sub>pres</sub> and h<sub>ovl</sub> answer the two questions, and their product is the soft segmentation.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cinema">
+  <div class="container is-max-desktop">
+    <video src="static/videos/method.mp4" poster="static/img/poster_method.jpg" controls muted playsinline preload="metadata"></video>
+  </div>
+</section>
+
+<!-- ============================== COMPARISONS ============================== -->
+<section class="section" id="compare">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">What changes without question 1</h2>
+    <p class="section-lead">dino.txt and DINOde score every token against the text and keep the best match, so a query always lands somewhere. Drag the handle to compare them with <span class="deal">DEAL</span>.</p>
+
+    <h3 class="title is-5">One class per pixel</h3>
+    <div class="cmp mid" id="cmpTrain"></div>
+
+    <h3 class="title is-5 mt-6">One map per query</h3>
+    <div class="cmp" id="cmpStreet"></div>
+
+    <div class="columns is-vcentered mt-6">
+      <div class="column is-5">
+        <h3 class="title is-5">Classes the annotation omits</h3>
+        <p>The ADE20K ground truth of this image labels the whole facade as “building”. <span class="deal">DEAL</span> also finds the windows, the door, the railings and the signboard, and the benchmark counts those pixels as errors.</p>
+      </div>
+      <div class="column is-7"><div class="cmp narrow" id="cmpFacade"></div></div>
+    </div>
+
+    <h3 class="title is-5 mt-6">3D scenes</h3>
+    <p class="mb-4">Mosaic3D trains its 3D encoder on captions. <span class="deal">DEAL</span> keeps the Sonata point encoder frozen. Colors denote classes, and the error view marks wrong points in red.</p>
+    <div class="cmp mid" id="cmp3d"></div>
+  </div>
+</section>
+
+<!-- ============================== VIDEOS ============================== -->
+<section class="section tint" id="videos">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">On video, frame by frame</h2>
+    <figure class="vid">
+      <video src="static/videos/stuttgart.mp4" poster="static/img/poster_stuttgart.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+      <figcaption>A drive through Stuttgart with the queries <span class="chip is-static">“car”</span> (pink) and <span class="chip is-static">“person”</span> (purple). <span class="deal">DEAL</span> segments each frame on its own, and no information passes between frames.</figcaption>
+    </figure>
+    <figure class="vid">
+      <video src="static/videos/apartment.mp4" poster="static/img/poster_apartment.jpg" muted playsinline controls preload="metadata"></video>
+      <figcaption>A walk through the scan of an apartment with a new text query at each stop. Here the spatial encoder is Sonata, a point cloud encoder, and the rest of the recipe is the same.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== 3D ============================== -->
+<section class="section" id="scenes">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Ask a 3D scene</h2>
+    <p class="section-lead">The same design aligns a frozen point cloud encoder with text. The Replica apartment comes from a dataset that <span class="deal">DEAL</span> never saw.</p>
+    <div class="explorer" id="ex3d">
+      <div class="ex-stage light"><img class="ex-img" alt=""><img class="ex-img" alt=""><div class="ex-badge" hidden></div></div>
+      <div class="ex-side">
+        <div class="ex-chips" role="group" aria-label="Queries"></div>
+        <p class="ex-note" aria-live="polite"></p>
+      </div>
+      <div class="ex-thumbs" role="group" aria-label="Scenes"></div>
+    </div>
+
+    <h3 class="title is-5 mt-6">Or ask with a photo</h3>
+    <p class="mb-4">The query can be an image. <span class="deal">DEAL</span> aligns Sonata with DINOv3 and marks the part of the scan that a photo shows. For a photo from another building, presence is near zero and nothing is marked.</p>
+    <div class="explorer" id="exPhoto">
+      <div class="ex-stage light"><img class="ex-img" alt=""><img class="ex-img" alt=""><div class="ex-badge" hidden></div></div>
+      <div class="ex-side">
+        <div class="ex-chips photos" role="group" aria-label="Query photos"></div>
+        <p class="ex-note" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== RESULTS ============================== -->
+<section class="section tint" id="results">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Numbers</h2>
+
+    <h3 class="title is-5">Open-vocabulary segmentation of images</h3>
+    <div class="table-container"><table class="table is-narrow" id="t1"></table></div>
+    <p class="table-note">mIoU (%), ViT-L image encoders, sliding-window inference. Bold is best, underlined is second.</p>
+    <p><span class="deal">DEAL</span> and DINOde use the same DINOv3, so the 5.1-point gain in average mIoU comes from how the two methods relate tokens to the query. The gain is largest on VOC21 and COCO-Object, the benchmarks with a background class. Adding the background class costs DINOde 21.9 points on VOC, because every listed class still claims pixels somewhere. <span class="deal">DEAL</span> rejects absent classes first and loses 12.3. Text encoders trained without images (RoBERTa, Qwen) already beat DINOde. <span class="deal">DEAL</span> trails on Cityscapes and ADE20K, where thin objects such as poles cover only part of a token.</p>
+
+    <h3 class="title is-5 mt-6">Open-vocabulary segmentation of 3D scenes</h3>
+    <div class="table-container"><table class="table is-narrow" id="t2"></table></div>
+    <p class="table-note">Foreground mIoU and mAcc (%). All methods train on ScanNet. † official checkpoint, ♭ reproduced by Mosaic3D.</p>
+    <p><span class="deal">DEAL</span> keeps Sonata frozen and still leads ScanNet20 by 9.4 mIoU over Mosaic3D. The lower mAcc on ScanNet200 and Matterport3D has one cause. When the presence head wrongly rejects a class, all points of that class go to another label.</p>
+
+    <div class="columns mt-5">
+      <div class="column">
+        <h3 class="title is-5">Expressions that describe nothing</h3>
+        <div class="table-container"><table class="table is-narrow" id="t3"></table></div>
+        <p class="table-note">gRefCOCO. N-acc is the share of expressions without a target that get an empty mask.</p>
+        <p>Both baselines return a mask for more than three quarters of these expressions.</p>
+      </div>
+      <div class="column">
+        <h3 class="title is-5">Spatial structure of the tokens</h3>
+        <div class="table-container"><table class="table is-narrow" id="t4"></table></div>
+        <p class="table-note">Neighborhood purity (NP@10).</p>
+        <p>Alignment through <span class="deal">DEAL</span> leaves the structure of DINOv3 intact. Caption-trained models lose much of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BIBTEX ============================== -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX</h2>
+    <!-- EDIT HERE: replace with the arXiv entry -->
+    <pre><code>@article{mantri2026deal,
+  title   = {{DEAL}: Dense Multi-Modal Alignment of Frozen Unimodal Encoders},
+  author  = {Mantri, Ipsit and Vo, Huyen and Valera, Isabel and L{\"a}hner, Zorah},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop">
+    <p class="credit">Page layout adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template, licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </div>
+</footer>
+
+<script src="static/js/tokens.js"></script>
+<script src="static/js/index.js"></script>
+</body>
+</html>
