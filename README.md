@@ -26,8 +26,6 @@ A new image with queries is one entry in an `explorer(...)` call, and a new comp
 
 ## Method video
 
-`method.mp4` is rendered from `DEAL_Talk_project/anim/method_short.py` (manim 0.19.2):
-
 ```
 manim method_short.py MethodShort
 ffmpeg -i media/videos/method_short/1080p30/MethodShort.mp4 -c:v libx264 -crf 23 -pix_fmt yuv420p -an -movflags +faststart method.mp4
