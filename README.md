@@ -16,8 +16,7 @@ static/videos/          method.mp4 (Manim), stuttgart.mp4, apartment.mp4
 
 ## Before publishing
 
-1. In `index.html`, fill the `LINKS` block near the top (paper, code). An empty link greys the button out.
-2. Replace the BibTeX entry (search for `EDIT HERE`) once the arXiv ID exists.
+1. In `index.html`, fill the `code` entry of the `LINKS` block near the top once the repository is public. An empty link greys the button out.
 
 ## Adding results
 

@@ -10,7 +10,13 @@
   /* ------------------------------------------------------------ links */
   document.querySelectorAll("[data-link]").forEach(a => {
     const url = (window.LINKS || {})[a.dataset.link];
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } else a.classList.add("soon");
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else {   // no link yet: the button stays visible with a "soon" tag
+      a.classList.add("soon");
+      a.setAttribute("aria-disabled", "true");
+      a.title = "Coming soon";
+      a.insertAdjacentHTML("beforeend", '<span class="soon-tag">soon</span>');
+    }
   });
 
   /* ------------------------------------------------------------ explorer: one input, many queries

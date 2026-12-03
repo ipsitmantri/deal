@@ -38,7 +38,8 @@ a { color: var(--deal-ink); }
 .affiliations { color: var(--mute); font-size: 0.95rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 1.3rem; }
 .publication-links { margin-top: 1.6rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
 .publication-links .icon svg { width: 18px; height: 18px; fill: currentColor; }
-.publication-links .button.soon { background: #E5E7EB; color: #9CA3AF; pointer-events: none; }
+.publication-links .button.soon { background: #fff; color: var(--ink); border: 1.5px dashed #9CA3AF; pointer-events: none; }
+.soon-tag { margin-left: 0.55em; padding: 0.15em 0.65em; border-radius: 999px; background: var(--deal); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 
 /* ---------- query chips ---------- */
 .chip { display: inline-block; font: 500 0.95rem/1.2 Inter, sans-serif; padding: 0.42em 0.9em; border-radius: 999px; background: #fff; color: var(--ink); border: 1.5px solid var(--b); cursor: pointer; transition: background .15s, color .15s; }
